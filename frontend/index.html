@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#27AEBF" id="themeColorMeta">
+    <title>PixelRAG PDF Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css?v=20260718-2">
+</head>
+<body>
+    <main class="app-shell">
+        <aside class="sidebar">
+            <div>
+                <p class="eyebrow">Testing workspace</p>
+                <h1>PixelRAG PDF Chatbot</h1>
+                <p class="muted">Upload PDFs, wait for processing, then ask grounded questions.</p>
+            </div>
+
+            <form id="uploadForm" class="panel">
+                <label for="pdfFile">Choose a PDF</label>
+                <input id="pdfFile" name="file" type="file" accept="application/pdf" required>
+                <button type="submit">Upload and process</button>
+                <p id="uploadStatus" class="status-text"></p>
+            </form>
+
+            <section class="panel documents-panel">
+                <div class="section-heading">
+                    <h2>Documents</h2>
+                    <button id="refreshButton" class="secondary" type="button">Refresh</button>
+                </div>
+                <div id="documentList" class="document-list"></div>
+            </section>
+        </aside>
+
+        <section class="chat-area">
+            <header class="chat-header">
+                <div>
+                    <p class="eyebrow">Selected PDF chat</p>
+                    <h2 id="selectionTitle">Select at least one ready document</h2>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggleButton" class="secondary" type="button" aria-label="Switch color theme">Dark mode</button>
+                    <label class="model-picker" for="modelSelect">
+                        <span>Ollama model</span>
+                        <select id="modelSelect">
+                            <option value="">Loading models...</option>
+                        </select>
+                    </label>
+                    <button id="refreshModelsButton" class="secondary" type="button">Refresh models</button>
+                    <button id="summaryButton" class="secondary" type="button">Generate README</button>
+                    <button id="clearChatButton" class="secondary" type="button">Clear chat</button>
+                </div>
+            </header>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message assistant">
+                    <div class="message-bubble">
+                        Upload a PDF, select it when the status becomes ready, then ask a question.
+                    </div>
+                </div>
+            </div>
+
+            <section id="evidencePanel" class="evidence-panel hidden">
+                <div class="section-heading">
+                    <h3>Evidence</h3>
+                    <button id="closeEvidenceButton" class="secondary" type="button">Close</button>
+                </div>
+                <div id="evidenceContent" class="evidence-grid"></div>
+            </section>
+
+            <form id="chatForm" class="chat-form">
+                <div class="composer-tools">
+                    <label for="languageSelect">Reply language</label>
+                    <select id="languageSelect">
+                        <option value="auto">Auto detect</option>
+                        <option value="bn">বাংলা</option>
+                        <option value="en">English</option>
+                        <option value="banglish">Banglish</option>
+                    </select>
+                    <button id="voiceButton" class="voice-button secondary" type="button" aria-label="Start voice input" aria-pressed="false">
+                        <span aria-hidden="true">🎙</span> Speak
+                    </button>
+                    <span id="voiceStatus" class="voice-status" aria-live="polite"></span>
+                    <span class="shortcut-hint">S: Speak/Stop · Enter: Send · Ctrl+Enter: New line</span>
+                </div>
+                <div class="composer-input">
+                    <textarea id="questionInput" rows="2" placeholder="বাংলা, English বা Banglish-এ প্রশ্ন করুন" required></textarea>
+                    <button id="sendButton" type="submit">Send</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/app.js?v=20260724-2"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+PyMuPDF
+pydantic
+python-dotenv
+pytest
+httpx
+faster-whisper
+docling<2.70; python_version < "3.10"
+docling; python_version >= "3.10"
+chromadb==0.5.23; python_version < "3.10"
+chromadb; python_version >= "3.10"
+transformers==4.46.3; python_version < "3.10"
+tokenizers==0.20.3; python_version < "3.10"
+posthog<4; python_version < "3.10"
